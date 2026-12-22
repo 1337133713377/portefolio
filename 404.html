@@ -3,22 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page introuvable | Julien ROULLET</title>
+  <title>Aucun signal | Julien ROULLET</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/assets/avatar.webp">
-  <link rel="stylesheet" href="/style.css?v=20261120">
-  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=20261222">
+  <script>
+    try { const f = localStorage.getItem('finition'); if (f) document.documentElement.dataset.finish = f; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
 </head>
-<body>
-  <main class="notfound">
-    <div class="notfound__code">404</div>
-    <h1>Cette page n'existe pas.</h1>
-    <pre>&gt; reka open <span id="path"></span>
-erreur : ressource introuvable
-&gt; _</pre>
-    <p class="muted">Le lien est peut-être cassé, ou la page a été déplacée.</p>
-    <p><a class="btn" href="/">Retour à l'accueil</a></p>
+<body class="lost">
+  <div class="marquee"><div class="sign" id="sign" aria-hidden="true"><span class="sign__text">404</span></div></div>
+  <main class="wrap lost__main">
+    <h1>Aucun signal sur cette page</h1>
+    <p>Le lien est peut-être cassé, ou la page a changé de place.</p>
+    <pre class="log lost__log">$ reka open <span id="path"></span>
+<span class="is-error">erreur&nbsp;: ressource introuvable</span></pre>
+    <p class="links"><a class="btn btn--lit" href="/">Retour à l’accueil</a></p>
   </main>
-  <script>document.getElementById('path').textContent = location.pathname;</script>
+  <script src="/js/sign.js?v=20261222"></script>
+  <script>
+    document.getElementById('path').textContent = location.pathname;
+    // L'enseigne affiche 404 ; elle réagit au pointeur, comme celle de l'accueil.
+    const host = document.getElementById('sign');
+    const sign = new Sign(host, { line: '404', stacked: ['404'], ratio: 5, ratioNarrow: 7, seg: 8, segNarrow: 6 });
+    host.classList.add('is-lit');
+    sign.resize();
+    let id = 0, last = 0;
+    const frame = (now) => { const moving = sign.update(null, Math.min(0.1, (now - last) / 1000)); last = now; id = moving ? requestAnimationFrame(frame) : 0; };
+    const wake = () => { if (!id) { last = performance.now(); id = requestAnimationFrame(frame); } };
+    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); sign.point(e.clientX - r.left, e.clientY - r.top); wake(); });
+      host.addEventListener('pointerleave', () => { sign.point(null); wake(); });
+    }
+  </script>
 </body>
 </html>
