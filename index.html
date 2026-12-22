@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Julien ROULLET, développeur et étudiant à Epitech Paris</title>
-  <meta name="description" content="Portfolio de Julien ROULLET, étudiant à Epitech Paris et créateur de REKA, une console de mixage gratuite pour Windows. Chaque projet est une piste d’un morceau à mixer dans la page.">
+  <meta name="description" content="Julien ROULLET, étudiant à Epitech Paris et créateur de REKA, une console de mixage gratuite pour Windows.">
   <link rel="canonical" href="https://jul1en.pro/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -14,11 +14,11 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://jul1en.pro/">
   <meta property="og:title" content="Julien ROULLET">
-  <meta property="og:description" content="Étudiant à Epitech Paris et créateur de REKA. Un portfolio qui se mixe : chaque projet est une piste.">
+  <meta property="og:description" content="Étudiant à Epitech Paris et créateur de REKA, une console de mixage gratuite pour Windows.">
   <meta property="og:image" content="https://jul1en.pro/assets/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Le nom Julien ROULLET écrit en VU-mètres, au-dessus d’une console de mixage.">
+  <meta property="og:image:alt" content="Julien ROULLET, écrit en grandes lettres fines de part et d’autre de son avatar.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -32,387 +32,165 @@
     "sameAs": ["https://github.com/1337133713377", "https://reka.help/"]
   }
   </script>
-  <link rel="preload" href="assets/fonts/b612-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Change ce numéro (?v=…) à chaque mise à jour de style.css ou des .js, pour forcer les navigateurs à les recharger. -->
-  <link rel="stylesheet" href="style.css?v=20261222">
-  <script>
-    // La finition choisie s'applique avant l'affichage, pour éviter un flash.
-    try { const f = localStorage.getItem('finition'); if (f) document.documentElement.dataset.finish = f; } catch (e) {}
-    document.documentElement.classList.add('js');
-  </script>
+  <link rel="stylesheet" href="style.css?v=20261223">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
 
-  <header class="nav" id="top">
-    <div class="nav__inner">
-      <a href="#top" class="nav__logo" aria-label="Julien ROULLET, haut de page">JR</a>
-      <nav class="nav__links" id="menu" aria-label="Sections">
-        <a href="#reka">REKA</a>
-        <a href="#projects">Suite</a>
-        <a href="#epitech">Epitech</a>
-        <a href="#stack">Compétences</a>
-        <a href="#activity">Activité</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav__tools">
-        <button class="nav__play" id="nav-play" type="button" aria-pressed="false">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-play" d="M3 1.5v13l11-6.5z"/><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
-          <span class="nav__play-text">Lecture</span>
-          <canvas class="nav__vu" id="nav-vu" aria-hidden="true"></canvas>
-        </button>
-        <fieldset class="finish" id="finish">
-          <legend class="sr">Finition de la console</legend>
-          <label title="Finition bleue"><input type="radio" name="finish" value="bleu" checked><span class="finish__chip" style="--chip:#566773"></span><span class="sr">Bleu</span></label>
-          <label title="Finition aluminium"><input type="radio" name="finish" value="alu"><span class="finish__chip" style="--chip:#cfd4d5"></span><span class="sr">Aluminium</span></label>
-          <label title="Finition nuit"><input type="radio" name="finish" value="nuit"><span class="finish__chip" style="--chip:#23282d"></span><span class="sr">Nuit</span></label>
-        </fieldset>
-        <button class="nav__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      </div>
-    </div>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="JR, haut de page">JR</a>
+    <nav class="menu" id="menu" aria-label="Projets">
+      <a href="#reka">REKA</a>
+      <a href="#taskbar">Taskbar</a>
+      <a href="#shade">Shade</a>
+      <a href="#rekabot">Rekabot</a>
+      <a href="#my_hunter">my_hunter</a>
+    </nav>
+    <a class="btn" href="#contact">Contact</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
   </header>
 
-  <main id="main">
-    <!-- ACCUEIL : l'enseigne, puis la console -->
-    <div class="marquee">
-      <h1 class="sign" id="sign"><span class="sign__text">Julien ROULLET</span></h1>
+  <!-- Chaque scène suit le même modèle : un titre en deux morceaux, une image, trois textes courts.
+       --r : largeur / hauteur de l'image, --w : largeur maximale.
+       data-faces : les images à montrer au survol ou au toucher, séparées par un espace. -->
+  <main class="story" id="main">
+    <div class="stage">
+      <canvas class="mosaic" aria-hidden="true"></canvas>
+
+      <section class="scene" id="top">
+        <h1 class="title"><span>Julien</span> <span>ROULLET</span></h1>
+        <div class="slot">
+          <button class="face" type="button" aria-label="Avatar de Julien. Afficher sa photo" data-faces="assets/photo.webp" style="--r: 1; --w: 480px">
+            <img src="assets/avatar.webp" width="480" height="480" alt="" fetchpriority="high">
+          </button>
+        </div>
+        <div class="texts">
+          <p>Étudiant à Epitech, à Paris. Je code surtout en Python, en C et en&nbsp;C#.</p>
+          <p>Je développe REKA, une console de mixage pour Windows, et les outils qui vont avec.</p>
+          <p>Disponible pour un stage, du freelance ou une collaboration.</p>
+        </div>
+      </section>
+
+      <section class="scene" id="reka">
+        <h2 class="title"><span>REKA</span> <span>Console de mixage</span></h2>
+        <div class="slot">
+          <button class="face" type="button" aria-label="La console REKA. Afficher un autre de ses thèmes" style="--r: 1034 / 860; --w: 1000px"
+            data-faces="assets/themes/synthwave.webp assets/themes/neige.webp assets/themes/braise.webp assets/themes/matrix.webp assets/themes/glace.webp assets/themes/sakura.webp assets/themes/cyberpunk.webp assets/themes/arcade.webp assets/themes/dracula.webp">
+            <img src="assets/reka-console.webp" width="1600" height="1331" alt="">
+          </button>
+        </div>
+        <div class="texts">
+          <p>Voicemeeter, tes plugins VST et le volume de chaque application, dans une seule fenêtre.</p>
+          <p>En Python et Qt, avec un programme à part en C++ pour les plugins.</p>
+          <p><a href="https://reka.help/">reka.help</a> <a href="https://github.com/1337133713377/reka">Code source</a> <span id="version"></span></p>
+        </div>
+      </section>
+
+      <section class="scene scene--bar" id="taskbar">
+        <h2 class="title"><span>REKA Taskbar</span> <span>Barre des&nbsp;tâches</span></h2>
+        <div class="slot">
+          <button class="face" type="button" aria-label="REKA Taskbar, en bas de l’écran. Afficher un autre thème" style="--r: 3840 / 88" data-faces="assets/taskbar/synthwave.webp assets/taskbar/arcade.webp">
+            <img src="assets/taskbar/studio.webp" width="3840" height="88" alt="">
+          </button>
+        </div>
+        <div class="texts">
+          <p>Reliée à REKA&nbsp;: les canaux, le micro, le casque et la musique en cours restent sous la main.</p>
+          <p>En Python, Qt et Win32. Si une mise à jour plante au démarrage, l’ancienne version revient toute seule.</p>
+          <p><a href="https://github.com/1337133713377/Rekataskbar/releases/latest">Télécharger</a> <a href="https://github.com/1337133713377/Rekataskbar">Code source</a></p>
+        </div>
+      </section>
+
+      <section class="scene" id="shade">
+        <h2 class="title"><span>Reka Shade</span> <span>Couleurs d’écran</span></h2>
+        <div class="slot">
+          <button class="face" type="button" aria-label="Les réglages de couleur de Reka Shade. Afficher un autre écran" style="--r: 1160 / 800; --w: 1000px" data-faces="assets/shade/crosshair.webp assets/shade/resolution.webp">
+            <img src="assets/shade/display.webp" width="1160" height="800" alt="">
+          </button>
+        </div>
+        <div class="texts">
+          <p>Règle les couleurs de l’écran et affiche un viseur par-dessus les jeux, sans jamais toucher au jeu.</p>
+          <p>En Go, Vue et TypeScript. Tout passe par Windows et le pilote graphique.</p>
+          <p><a href="https://github.com/1337133713377/rekashade/releases/latest">Télécharger</a> <a href="https://github.com/1337133713377/rekashade">Code source</a></p>
+        </div>
+      </section>
+
+      <section class="scene" id="rekabot">
+        <h2 class="title"><span>Rekabot</span> <span>Bot Discord</span></h2>
+        <div class="slot">
+          <div class="face" style="--r: 1100 / 487; --w: 1100px"><img src="assets/reka-banner.webp" width="1100" height="487" alt="Bannière de REKA&nbsp;: le nom en métal, entouré d’ornements dorés."></div>
+        </div>
+        <div class="texts">
+          <p>Le bot du Discord de REKA. Il donne la dernière version, guide l’installation et ouvre des tickets.</p>
+          <p>En JavaScript, avec Node.js et discord.js.</p>
+          <p><a href="https://discord.gg/reka">Rejoindre le Discord</a> <a href="https://github.com/1337133713377/Rekabot">Code source</a></p>
+        </div>
+      </section>
+
+      <section class="scene" id="my_hunter">
+        <h2 class="title"><span>my_hunter</span> <span>Jeu en C</span></h2>
+        <div class="slot">
+          <div class="face" style="--r: 4 / 3; --w: 800px"><img src="assets/my_hunter.webp" width="800" height="600" alt="Un avion de chasse passe au-dessus d’un navire de guerre au coucher du soleil. Score&nbsp;: 7."></div>
+        </div>
+        <div class="texts">
+          <p>Un jeu de tir fait en première année à Epitech. Des avions traversent l’écran, un clic les abat.</p>
+          <p>Avec la CSFML pour l’affichage et la souris.</p>
+          <p><a href="https://github.com/1337133713377/My_hunter">Code source</a></p>
+        </div>
+      </section>
+
+      <section class="scene" id="contact">
+        <h2 class="title"><span>Travaillons</span> <span>ensemble</span></h2>
+        <div class="slot">
+          <div class="face" style="--r: 1; --w: 480px"><img src="assets/photo.webp" width="480" height="480" alt="Julien, photographié devant un mur en bois."></div>
+        </div>
+        <div class="texts">
+          <p>Un projet en tête, une idée à concrétiser&nbsp;? Écris-moi.</p>
+          <!-- Réseau : ajoute ici les personnes avec qui tu travailles. -->
+          <p>Je travaille déjà avec <a href="https://github.com/Underspace1">Mikael</a>.</p>
+          <!-- Pour afficher un e-mail : <a href="mailto:…">E-mail</a>. Celui de ton profil GitHub, s'il est public, s'ajoute tout seul. -->
+          <p id="profiles"><a href="https://discord.gg/reka">Discord de REKA</a> <a href="https://github.com/1337133713377">GitHub</a></p>
+        </div>
+      </section>
     </div>
-
-    <section class="desk" aria-label="Présentation et console">
-      <canvas class="desk__spill" id="spill" width="48" height="1" aria-hidden="true"></canvas>
-      <div class="desk__inner">
-        <div class="desk__side">
-          <div class="who" id="who">
-            <div class="who__card">
-            <button class="print" id="print" type="button" aria-pressed="false" aria-label="c’est moi, en dessin. Révéler la photo.">
-              <span class="print__frame">
-                <img src="assets/avatar.webp" alt="" width="480" height="480">
-                <canvas class="print__photo" width="480" height="480" aria-hidden="true"></canvas>
-              </span>
-              <span class="tape print__tape" aria-hidden="true">c’est moi</span>
-            </button>
-            <ul class="who__web" id="socials">
-              <li><a href="https://github.com/1337133713377" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a href="https://reka.help/" target="_blank" rel="noopener">reka.help</a></li>
-            </ul>
-            </div>
-            <div class="who__text">
-              <p class="who__lead">Étudiant à Epitech, à Paris, je développe REKA, une console de mixage pour Windows, et les outils qui vont avec.</p>
-              <p>Je code surtout en Python, en C et en C#. Je suis disponible pour un stage, du freelance ou une collaboration.</p>
-              <p class="who__links">
-                <a class="btn btn--lit" href="#contact">Me contacter</a>
-                <a class="btn" href="#reka">Découvrir REKA</a>
-              </p>
-            </div>
-          </div>
-          <article class="sheet" id="sheet" hidden aria-live="polite"></article>
-        </div>
-
-        <div class="console">
-          <div class="console__head">
-            <button class="play" id="play" type="button" aria-pressed="false">
-              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path class="i-play" d="M3 1.5v13l11-6.5z"/><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
-              <span class="play__text">Lecture</span>
-            </button>
-            <div class="console__say">
-              <p class="console__title">Néons de minuit</p>
-              <p>Chaque projet est une piste de ce morceau. Pousse les faders, mets un projet en solo pour le découvrir.</p>
-            </div>
-          </div>
-          <div class="mixer" id="mixer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REKA -->
-    <section class="reka" id="reka" aria-labelledby="reka-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="reka-title">La console du haut est un jouet. La vraie s’appelle REKA.</h2>
-          <div class="intro__text">
-            <p>Une console de mixage gratuite pour Windows 10 et 11. Elle pilote Voicemeeter, charge tes plugins VST et règle le volume de chaque application, dans une seule fenêtre.</p>
-            <p class="links">
-              <a class="btn btn--lit" href="https://github.com/1337133713377/reka/releases/latest/download/REKA.exe">Télécharger REKA.exe</a>
-              <a class="btn" href="https://github.com/1337133713377/reka" target="_blank" rel="noopener">Lire le code</a>
-              <a class="btn" href="https://reka.help/" target="_blank" rel="noopener">Centre d’aide</a>
-            </p>
-          </div>
-        </div>
-
-        <div class="reka__stage">
-          <figure class="screen">
-            <img id="reka-shot" src="assets/reka-console.webp" srcset="assets/reka-console-s.webp 900w, assets/reka-console.webp 1600w" sizes="(max-width: 1020px) 94vw, 960px" width="1600" height="1331" loading="lazy" alt="La console REKA : six entrées avec leurs effets, leurs envois, leurs faders et leurs VU-mètres, puis le Master.">
-            <figcaption>À droite, «&nbsp;Néons de minuit&nbsp;» des Ondes&nbsp;: un titre inventé pour la capture. Il existe maintenant, c’est lui que joue la console du haut.</figcaption>
-          </figure>
-          <div class="reka__side">
-            <fieldset class="themes" id="themes">
-              <legend>Essaie un de ses 43 thèmes</legend>
-            </fieldset>
-            <p class="themes__note">Les VU-mètres de cette page prennent la couleur du thème choisi, comme le fait REKA Taskbar.</p>
-            <dl class="counters" id="counters" hidden>
-              <div><dt>Version</dt><dd id="reka-version"></dd></div>
-              <div><dt>Téléchargements</dt><dd id="reka-downloads"></dd></div>
-              <div><dt>Étoiles</dt><dd id="reka-stars"></dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <h3 class="hood__title" id="hood-title">Sous les faders</h3>
-        <div class="hood" role="group" aria-labelledby="hood-title">
-          <div class="flow" id="flow">
-            <div class="block block--vm">
-              <h4>Voicemeeter</h4>
-              <p>Tout le son de Windows passe par lui. REKA le pilote par sa DLL et lit les niveaux 30 fois par seconde.</p>
-            </div>
-            <div class="block block--reka">
-              <h4><span class="lamp is-on"></span>REKA.exe</h4>
-              <p>L’interface, le routing et les thèmes, en Python et Qt.</p>
-              <canvas class="flow__vu" id="flow-vu" aria-hidden="true"></canvas>
-            </div>
-            <div class="block block--host" id="host">
-              <h4><span class="lamp is-on" id="host-lamp"></span>reka-host.exe</h4>
-              <p>Un programme à part, en C++, qui charge les plugins VST. <strong id="host-state" role="status">En marche.</strong></p>
-              <button class="btn" type="button" id="crash">Faire planter un plugin</button>
-            </div>
-            <span class="wire wire--a" aria-hidden="true"></span>
-            <span class="wire wire--b" id="host-wire" aria-hidden="true"></span>
-          </div>
-          <div class="log">
-            <p class="log__title">Journal</p>
-            <ol class="log__lines" id="log"></ol>
-          </div>
-        </div>
-        <ul class="notes">
-          <li><h4>Un plugin qui plante n’emporte pas la console</h4><p>REKA relance l’hôte une seconde plus tard, avec la même chaîne d’effets. Au quatrième plantage en une minute, elle s’arrête et te dit pourquoi, au lieu de boucler.</p></li>
-          <li><h4>Plus de 300 tests automatiques</h4><p>Certains pilotent le vrai hôte avec un vrai plugin et un faux Voicemeeter qui envoie un signal connu. GitHub les lance à chaque envoi de code.</p></li>
-          <li><h4>Des mises à jour vérifiées</h4><p>La console télécharge sa nouvelle version, contrôle son empreinte SHA-256, prend sa place et redémarre avec tes réglages.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- LA SUITE : des démos qui tournent dans la page -->
-    <section class="suite" id="projects" aria-labelledby="suite-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="suite-title">Les outils autour de REKA</h2>
-          <div class="intro__text"><p>Ces démos tournent dans la page, avec les vrais textes et les vrais réglages des logiciels. Les originaux s’installent sur Windows, ou sur un serveur Discord pour Rekabot.</p></div>
-        </div>
-        <div class="rack">
-          <article class="unit unit--bar" id="taskbar">
-            <div class="unit__text">
-              <h3>REKA Taskbar</h3>
-              <p>Une barre des tâches reliée à la console. Si une mise à jour plante dans ses 20&nbsp;premières secondes, l’ancienne version revient toute seule.</p>
-              <p class="links">
-                <a class="btn" href="https://github.com/1337133713377/Rekataskbar/releases/latest">Télécharger</a>
-                <a class="btn" href="https://github.com/1337133713377/Rekataskbar" target="_blank" rel="noopener">Code source</a>
-              </p>
-            </div>
-            <figure class="unit__real">
-              <img src="assets/reka-taskbar.webp" width="1280" height="312" loading="lazy" alt="REKA Taskbar sous Windows : applications, musique en cours, canaux de la console, casque, météo et heure.">
-              <figcaption>La vraie, sous Windows, coupée en trois pour tenir ici.</figcaption>
-            </figure>
-            <div class="unit__demo">
-              <div class="bar-dock" id="bar-dock"></div>
-              <p class="unit__say"><span><span class="if-mouse">Un clic sur un canal le coupe, la molette règle son volume.</span><span class="if-touch">Touche un canal pour le couper.</span> La console du haut suit, et l’inverse.</span> <button class="btn" type="button" id="bar-pin" aria-pressed="false">Garder la barre en bas de l’écran</button></p>
-            </div>
-          </article>
-
-          <article class="unit unit--shade" id="shade">
-            <div class="unit__text">
-              <h3>Reka Shade</h3>
-              <p>Règle les couleurs de l’écran et affiche un viseur par-dessus les jeux, sans jamais toucher au jeu&nbsp;: tout passe par Windows et le pilote graphique.</p>
-              <p class="links">
-                <a class="btn" href="https://github.com/1337133713377/rekashade/releases/latest">Télécharger</a>
-                <a class="btn" href="https://github.com/1337133713377/rekashade" target="_blank" rel="noopener">Code source</a>
-              </p>
-            </div>
-            <div class="unit__demo" id="shade-panel"></div>
-          </article>
-
-          <article class="unit unit--vm" id="voicemeeterbg">
-            <div class="unit__text">
-              <h3>VoicemeeterBG</h3>
-              <p>Voicemeeter ne permet pas de changer son fond. Une fenêtre transparente se pose par-dessus, suit la sienne et laisse passer tous les clics.</p>
-              <p class="links">
-                <a class="btn" href="https://github.com/1337133713377/voicemeeterBG/releases">Télécharger</a>
-                <a class="btn" href="https://github.com/1337133713377/voicemeeterBG" target="_blank" rel="noopener">Code source</a>
-              </p>
-            </div>
-            <div class="unit__demo" id="vm-panel"></div>
-          </article>
-
-          <article class="unit unit--bot" id="rekabot">
-            <div class="unit__text">
-              <h3>Rekabot</h3>
-              <p>Le bot du Discord de REKA. Il donne la dernière version, guide l’installation, ouvre des tickets et annonce les paiements Stripe.</p>
-              <p class="links">
-                <a class="btn" href="https://discord.gg/reka" target="_blank" rel="noopener">Rejoindre le Discord</a>
-                <a class="btn" href="https://github.com/1337133713377/Rekabot" target="_blank" rel="noopener">Code source</a>
-              </p>
-            </div>
-            <div class="unit__demo" id="bot-panel"></div>
-          </article>
-
-          <article class="unit unit--help" id="rekahelp">
-            <div class="unit__text">
-              <h3>reka.help</h3>
-              <p>Le site et le centre d’aide de REKA, en français et en anglais, avec une recherche. L’anneau de captures tourne en 3D&nbsp;: le moteur WebGL est écrit à la main, sans bibliothèque.</p>
-              <p class="links">
-                <a class="btn" href="https://reka.help/" target="_blank" rel="noopener">Ouvrir le site</a>
-                <a class="btn" href="https://github.com/1337133713377/reka.help" target="_blank" rel="noopener">Code source</a>
-              </p>
-            </div>
-            <div class="unit__demo"><a class="unit__shot" href="https://reka.help/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/reka-help.webp" width="1200" height="690" loading="lazy" alt="La page d’accueil de reka.help : un grand titre et un anneau de captures de REKA."></a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- EPITECH -->
-    <section class="bench" id="epitech" aria-labelledby="bench-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="bench-title">En C, à Epitech</h2>
-          <div class="intro__text"><p>Les projets de première année, réécrits pour le navigateur sans changer leurs règles.</p></div>
-        </div>
-
-        <article class="lab" id="my_hunter">
-          <div class="lab__screen" id="hunter"></div>
-          <div class="lab__text">
-            <h3>my_hunter</h3>
-            <p>Un jeu de tir avec la CSFML. Mêmes dimensions que l’original, même vitesse, même score&nbsp;: un point par avion abattu.</p>
-            <p>Si le morceau joue, tes tirs s’entendent dedans.</p>
-            <p class="links"><a class="btn" href="https://github.com/1337133713377/My_hunter" target="_blank" rel="noopener">Code source</a></p>
-          </div>
-        </article>
-
-        <article class="lab lab--flip" id="setting_up">
-          <div class="lab__screen" id="square"></div>
-          <div class="lab__text">
-            <h3>setting_up</h3>
-            <p>Trouver le plus grand carré vide d’une carte, en une seule lecture. Chaque case libre vaut le plus petit de ses trois voisins, plus un. Le plus grand nombre donne le coin et la taille du carré.</p>
-            <p class="lab__rule" id="square-rule" aria-live="polite"></p>
-            <p class="links">
-              <button class="btn" type="button" id="square-new">Nouvelle carte</button>
-              <a class="btn" href="https://github.com/1337133713377/settingup" target="_blank" rel="noopener">Code source</a>
-            </p>
-          </div>
-        </article>
-
-        <div class="pair">
-          <article id="my_sudo">
-            <h3>my_sudo</h3>
-            <p>Une version de sudo&nbsp;: elle lit <code>/etc/shadow</code>, compare le mot de passe avec <code>crypt</code>, laisse trois essais, puis lance la commande en root.</p>
-            <p class="links">
-              <button class="btn" type="button" data-term="./my_sudo cat secret.txt">Essayer dans le terminal</button>
-              <a class="btn" href="https://github.com/1337133713377/my_sudo" target="_blank" rel="noopener">Code source</a>
-            </p>
-          </article>
-          <article id="organized">
-            <h3>organized</h3>
-            <p>L’inventaire d’un atelier dans un petit shell, avec une liste chaînée écrite à la main&nbsp;: ajouter, retirer, trier par type, nom ou numéro.</p>
-            <p class="links">
-              <button class="btn" type="button" data-term="./organized">Essayer dans le terminal</button>
-              <a class="btn" href="https://github.com/1337133713377/organize" target="_blank" rel="noopener">Code source</a>
-            </p>
-          </article>
-        </div>
-
-        <!-- Se remplit tout seul avec les nouveaux dépôts publics (voir js/config.js pour en masquer) -->
-        <div class="fresh" id="fresh" hidden>
-          <h3>Arrivés depuis sur GitHub</h3>
-          <ul class="fresh__list" id="fresh-list"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPÉTENCES : une matrice à fiches. Une fiche = la technologie est dans le code du projet. -->
-    <section class="skills" id="stack" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="skills-title">Ce que j’utilise, et où</h2>
-          <div class="intro__text"><p>Une fiche plantée veut dire que la technologie est dans le code du projet, pas seulement sur mon CV.</p></div>
-        </div>
-        <div class="matrix" id="matrix"></div>
-      </div>
-    </section>
-
-    <!-- ACTIVITÉ ET RÉSEAU (personnes : js/config.js) -->
-    <section class="tracks" id="activity" aria-labelledby="tracks-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="tracks-title">Chaque jour de code est une note</h2>
-          <div class="intro__text">
-            <p>Plus il y a de contributions sur GitHub ce jour-là, plus la note est haute. Au casque, chacun a son côté.</p>
-            <p class="links"><button class="btn btn--lit" type="button" id="listen" aria-pressed="false">Écouter</button></p>
-          </div>
-        </div>
-        <div class="lanes" id="network"></div>
-      </div>
-    </section>
-
-    <!-- TÉMOIGNAGES : masqués (attribut hidden) tant qu'ils contiennent des exemples.
-         Remplace chaque citation par un vrai retour, avec l'accord de la personne, puis retire `hidden`. -->
-    <section class="quotes" id="testimonials" aria-labelledby="quotes-title" hidden>
-      <div class="wrap">
-        <h2 id="quotes-title">Ils en parlent</h2>
-        <div class="quotes__list">
-          <figure>
-            <blockquote>«&nbsp;[Citation d'un enseignant ou encadrant d'Epitech à insérer.]&nbsp;»</blockquote>
-            <figcaption><strong>[Prénom Nom]</strong> [Rôle], Epitech Paris</figcaption>
-          </figure>
-          <figure>
-            <blockquote>«&nbsp;[Citation d'un camarade ou collègue de projet à insérer.]&nbsp;»</blockquote>
-            <figcaption><strong>[Prénom Nom]</strong> [Rôle], [Projet]</figcaption>
-          </figure>
-          <figure>
-            <blockquote>«&nbsp;[Citation d'un client ou utilisateur de REKA à insérer.]&nbsp;»</blockquote>
-            <figcaption><strong>[Prénom Nom]</strong> [Rôle / entreprise]</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT : le câble se branche dans la prise de ton choix. Les prises sont de simples liens. -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="intro">
-          <h2 id="contact-title">Travaillons ensemble</h2>
-          <div class="intro__text"><p>Je suis disponible pour des projets freelance, des stages et des collaborations. Un projet en tête, une idée à concrétiser&nbsp;? Écris-moi&nbsp;: branche le câble dans une prise, ou clique dessus.</p></div>
-        </div>
-        <div class="patch" id="patch">
-          <ul class="patch__jacks" id="jacks">
-            <li><a class="jack" href="https://github.com/1337133713377" target="_blank" rel="noopener"><span class="jack__hole"></span><span class="jack__name">GitHub</span></a></li>
-            <li><a class="jack" href="https://discord.gg/reka" target="_blank" rel="noopener"><span class="jack__hole"></span><span class="jack__name">Discord de REKA</span></a></li>
-            <li><a class="jack" href="https://reka.help/" target="_blank" rel="noopener"><span class="jack__hole"></span><span class="jack__name">reka.help</span></a></li>
-          </ul>
-          <p class="jack patch__you" aria-hidden="true"><span class="jack__hole"></span><span class="jack__name">Toi</span></p>
-          <canvas class="patch__cable" id="cable" aria-hidden="true"></canvas>
-          <span class="tape patch__tape" aria-hidden="true">branche-moi</span>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <p>© <span id="year">2026</span> Julien ROULLET</p>
-      <p>Aucun fichier son ici&nbsp;: la musique est calculée par ton navigateur, note après note. Écrit à la main en HTML, CSS et JavaScript. Polices B612 et Covered By Your Grace.</p>
-      <p><a href="https://github.com/1337133713377/portefolio" target="_blank" rel="noopener">Code de ce site</a></p>
+  <!-- TÉMOIGNAGES : masqués (attribut hidden) tant qu'ils contiennent des exemples.
+       Remplace chaque citation par un vrai retour, avec l'accord de la personne, puis retire `hidden`. -->
+  <section class="more" id="testimonials" aria-labelledby="quotes-title" hidden>
+    <h2 id="quotes-title">Ils en parlent</h2>
+    <div class="list">
+      <figure>
+        <blockquote>«&nbsp;[Citation d'un enseignant ou encadrant d'Epitech à insérer.]&nbsp;»</blockquote>
+        <figcaption>[Prénom Nom], [Rôle], Epitech Paris</figcaption>
+      </figure>
+      <figure>
+        <blockquote>«&nbsp;[Citation d'un camarade ou collègue de projet à insérer.]&nbsp;»</blockquote>
+        <figcaption>[Prénom Nom], [Rôle], [Projet]</figcaption>
+      </figure>
+      <figure>
+        <blockquote>«&nbsp;[Citation d'un client ou utilisateur de REKA à insérer.]&nbsp;»</blockquote>
+        <figcaption>[Prénom Nom], [Rôle / entreprise]</figcaption>
+      </figure>
     </div>
+  </section>
+
+  <footer class="more" id="others">
+    <h2>Autres projets</h2>
+    <!-- Les nouveaux dépôts publics s'ajoutent tout seuls à la fin (voir js/main.js). -->
+    <ul class="list" id="repos">
+      <li><a href="https://github.com/1337133713377/voicemeeterBG">VoicemeeterBG</a> <span>Pose une image de fond sur Voicemeeter, qui ne le permet pas. En&nbsp;C#.</span></li>
+      <li><a href="https://github.com/1337133713377/reka.help">reka.help</a> <span>Le site et le centre d’aide de REKA.</span></li>
+      <li><a href="https://github.com/1337133713377/my_sudo">my_sudo</a> <span>Une version de sudo, en&nbsp;C.</span></li>
+      <li><a href="https://github.com/1337133713377/organize">organized</a> <span>L’inventaire d’un atelier dans un petit shell, en&nbsp;C.</span></li>
+      <li><a href="https://github.com/1337133713377/settingup">setting_up</a> <span>Trouve le plus grand carré vide d’une carte, en&nbsp;C.</span></li>
+    </ul>
+    <p class="foot"><span>© 2026 Julien ROULLET</span> <span id="last-push"></span> <a href="https://github.com/1337133713377/portefolio">Code de ce site</a></p>
   </footer>
 
-
-  <script defer src="js/config.js?v=20261222"></script>
-  <script defer src="js/sign.js?v=20261222"></script>
-  <script defer src="js/audio.js?v=20261222"></script>
-  <script defer src="js/mixer.js?v=20261222"></script>
-  <script defer src="js/main.js?v=20261222"></script>
-  <script defer src="js/github.js?v=20261222"></script>
-  <script defer src="js/reka.js?v=20261222"></script>
-  <script defer src="js/suite.js?v=20261222"></script>
-  <script defer src="js/epitech.js?v=20261222"></script>
-  <script defer src="js/contact.js?v=20261222"></script>
-  <script defer src="js/terminal.js?v=20261222"></script>
+  <script src="js/frame.js?v=20261223" defer></script>
+  <script src="js/main.js?v=20261223" defer></script>
+  <script src="js/terminal.js?v=20261223" defer></script>
 </body>
 </html>

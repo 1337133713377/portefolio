@@ -3,40 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aucun signal | Julien ROULLET</title>
+  <title>Page introuvable | Julien ROULLET</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css?v=20261222">
-  <script>
-    try { const f = localStorage.getItem('finition'); if (f) document.documentElement.dataset.finish = f; } catch (e) {}
-    document.documentElement.classList.add('js');
-  </script>
+  <link rel="stylesheet" href="/style.css?v=20261223">
 </head>
 <body class="lost">
-  <div class="marquee"><div class="sign" id="sign" aria-hidden="true"><span class="sign__text">404</span></div></div>
-  <main class="wrap lost__main">
-    <h1>Aucun signal sur cette page</h1>
-    <p>Le lien est peut-être cassé, ou la page a changé de place.</p>
-    <pre class="log lost__log">$ reka open <span id="path"></span>
-<span class="is-error">erreur&nbsp;: ressource introuvable</span></pre>
-    <p class="links"><a class="btn btn--lit" href="/">Retour à l’accueil</a></p>
+  <!-- Le même modèle que l'accueil, avec une image qui ne se précise jamais. -->
+  <main class="scene">
+    <h1 class="title"><span>404</span> <span>Page introuvable</span></h1>
+    <div class="slot"><div class="face" style="--r: 1; --w: 480px"><img src="/assets/favicon.svg" width="480" height="480" alt=""></div></div>
+    <div class="texts">
+      <p>Le lien est peut-être cassé, ou la page a changé de place.</p>
+      <p><code>$ reka open <span id="path"></span><br>erreur&nbsp;: ressource introuvable</code></p>
+      <p><a href="/">Retour à l’accueil</a></p>
+    </div>
   </main>
-  <script src="/js/sign.js?v=20261222"></script>
-  <script>
-    document.getElementById('path').textContent = location.pathname;
-    // L'enseigne affiche 404 ; elle réagit au pointeur, comme celle de l'accueil.
-    const host = document.getElementById('sign');
-    const sign = new Sign(host, { line: '404', stacked: ['404'], ratio: 5, ratioNarrow: 7, seg: 8, segNarrow: 6 });
-    host.classList.add('is-lit');
-    sign.resize();
-    let id = 0, last = 0;
-    const frame = (now) => { const moving = sign.update(null, Math.min(0.1, (now - last) / 1000)); last = now; id = moving ? requestAnimationFrame(frame) : 0; };
-    const wake = () => { if (!id) { last = performance.now(); id = requestAnimationFrame(frame); } };
-    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-      host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); sign.point(e.clientX - r.left, e.clientY - r.top); wake(); });
-      host.addEventListener('pointerleave', () => { sign.point(null); wake(); });
-    }
-  </script>
+  <script>document.getElementById('path').textContent = location.pathname;</script>
 </body>
 </html>
