@@ -103,7 +103,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- Barre du haut ---------- */
 .nav { position: sticky; top: 0; z-index: 50; background: var(--glass); color: var(--glass-ink); }
 .nav__inner { display: flex; align-items: center; gap: 20px; height: 56px; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
-.nav__logo { display: block; padding: 12px 0; color: inherit; text-decoration: none; font-weight: 700; }
+.nav__logo { display: block; min-width: 31.4px; padding: 12px 0; color: inherit; text-decoration: none; font-weight: 700; }
 .nav__logo svg { height: 20px; width: auto; }
 .nav__links { display: flex; gap: 4px; margin-left: 12px; }
 .nav__links a { padding: 10px 11px; color: var(--glass-ink-2); text-decoration: none; font-size: 15px; }
@@ -129,6 +129,8 @@ svg path:not([fill]) { fill: currentColor; }
 /* ---------- L'enseigne ---------- */
 .marquee { background: var(--glass); overflow: hidden; padding: 26px var(--gutter) 34px; }
 .sign { position: relative; max-width: var(--page); margin: 0 auto; color: var(--glass-ink); font-size: clamp(44px, 10vw, 150px); line-height: 1; letter-spacing: -.02em; }
+/* Avant que l'enseigne ne soit dessinée, sa place est déjà réservée : la page ne saute pas au chargement. */
+.js #sign:not(.is-lit) { aspect-ratio: 6.3; }
 .sign.is-lit { font-size: inherit; min-height: 60px; }
 .sign.is-lit .sign__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 16px; }
 .sign__led { position: relative; width: 100%; }
@@ -492,6 +494,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .pins__text { padding-left: 28px !important; color: var(--silk-2); font-size: 15px; line-height: 1.4; }
 .hole, .pin { display: block; margin: 0 auto; border-radius: 50%; }
 .hole { width: 11px; height: 11px; background: #0b0e10; box-shadow: 0 1px 0 rgb(255 255 255 / .2); }
+[data-finish="nuit"] .hole { background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
 .pin { width: 24px; height: 24px; background: radial-gradient(circle at 40% 30%, rgb(255 255 255 / .75) 0, transparent 34%), radial-gradient(circle, transparent 0 52%, rgb(0 0 0 / .28) 54%), var(--pin); box-shadow: 0 0 0 1px rgb(0 0 0 / .55), 0 5px 7px -1px rgb(0 0 0 / .5); }
 .pins[data-col="1"] tr > :nth-child(2), .pins[data-col="2"] tr > :nth-child(3), .pins[data-col="3"] tr > :nth-child(4), .pins[data-col="4"] tr > :nth-child(5),
 .pins[data-col="5"] tr > :nth-child(6), .pins[data-col="6"] tr > :nth-child(7), .pins[data-col="7"] tr > :nth-child(8), .pins[data-col="8"] tr > :nth-child(9) { background: rgb(255 255 255 / .06); }
@@ -529,7 +532,7 @@ main > .tracks { background: var(--glass); color: var(--glass-ink); --focus: #fa
 .jack.is-near .jack__name { text-decoration: underline; text-decoration-thickness: 3px; }
 .patch__you { position: absolute; left: -18px; top: 72px; }
 .patch__tape { position: absolute; left: 30%; top: 128px; rotate: -3deg; padding: 6px 20px 4px; font-size: 30px; }
-.patch__cable { position: absolute; left: calc(-1 * var(--gutter)); top: 0; width: calc(100% + 2 * var(--gutter)); max-width: none; height: 100%; pointer-events: none; }
+.patch__cable { position: absolute; left: calc(-1 * var(--gutter)); top: 0; width: calc(100% + 2 * var(--gutter)); max-width: none; height: calc(100% + 64px); pointer-events: none; }
 .can-hold, .can-hold a { cursor: grab; }
 .is-holding, .is-holding a { cursor: grabbing; }
 
@@ -541,6 +544,7 @@ main > .tracks { background: var(--glass); color: var(--glass-ink); --focus: #fa
 /* ---------- Page 404 ---------- */
 .lost { display: grid; grid-template-rows: auto 1fr; min-height: 100vh; }
 .lost .marquee { padding-block: 40px 48px; }
+.js .lost #sign:not(.is-lit) { aspect-ratio: 4; }
 .lost__main { display: grid; gap: 18px; align-content: start; width: 100%; padding-block: 48px 64px; }
 .lost__main h1 { font-size: clamp(30px, 4.4vw, 56px); }
 pre.lost__log { display: block; min-height: 0; max-width: 640px; font: 15px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -563,24 +567,28 @@ pre.lost__log .is-error { color: #ff8278; }
 html:not(.js) :is(.console, .nav__tools, .themes, .themes__note, #crash, .flow__vu, .log, .unit:not(.unit--help) .unit__demo, .lab__screen, .lab__rule, #square-new, [data-term], .skills, .tracks, .patch__you, .patch__tape) { display: none; }
 
 /* ---------- Écrans étroits ---------- */
+@media (max-width: 1380px) {
+  .desk__inner { grid-template-columns: 330px minmax(0, 1fr); gap: 36px; }
+  .mixer { grid-template-columns: minmax(0, 1fr) 128px; }
+  .strip { padding: 0 9px; }
+}
 @media (max-width: 1180px) {
-  .strip { padding: 0 8px; }
   .mixer { grid-template-columns: minmax(0, 1fr) 132px; }
   .nav__play-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-@media (max-width: 1020px) {
   .desk__inner { grid-template-columns: minmax(0, 1fr); }
   .desk__side { display: contents; }
   .who { order: 1; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
   .console { order: 2; }
   .sheet { order: 3; }
+}
+@media (max-width: 1020px) {
   .nav__menu { display: block; }
   .nav__links { display: none; position: absolute; left: 0; right: 0; top: 56px; margin: 0; padding: 8px var(--gutter) 20px; background: var(--glass); flex-direction: column; gap: 0; }
   .nav__links.is-open { display: flex; }
   .nav__links a { padding: 13px 0; font-size: 19px; color: var(--glass-ink); border-bottom: 1px solid #23282c; }
   .nav__links a[aria-current] { box-shadow: none; }
 }
-@media (min-width: 1021px) {
+@media (min-width: 1181px) {
   .desk__side.is-solo .who { display: none; }
 }
 @media (max-width: 900px) {
@@ -595,6 +603,10 @@ html:not(.js) :is(.console, .nav__tools, .themes, .themes__note, #crash, .flow__
   .unit--shade .unit__demo { flex-wrap: wrap; }
   .bar__title, .bar__reka { display: none; }
   .bar.is-pinned .bar__reka { display: grid; }
+  .pins__text { display: none; }
+  .patch__jacks { gap: 32px 14px; }
+  .jack { width: 122px; }
+  .patch__tape { left: 25%; }
 }
 @media (max-width: 1020px) {
   .intro, .reka__stage, .unit, .unit--bar, .unit--shade, .lab, .lab--flip { grid-template-columns: minmax(0, 1fr); }
@@ -602,11 +614,16 @@ html:not(.js) :is(.console, .nav__tools, .themes, .themes__note, #crash, .flow__
   .lab--flip .lab__screen { order: 0; }
   .themes { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
   .counters { max-width: 420px; }
-  .pins__text { display: none; }
+  .patch { padding-bottom: 300px; }
+  .patch__jacks { justify-content: center; gap: 28px; padding: 48px 0 0; }
+  .patch__you { top: auto; bottom: 110px; }
+  .patch__tape { left: 44%; top: auto; bottom: 166px; }
   .foot .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .marquee { padding-block: 18px 24px; }
+  .js #sign:not(.is-lit) { aspect-ratio: 1.24; }
+  .js .lost #sign:not(.is-lit) { aspect-ratio: 3; }
   .desk__inner { padding-top: 22px; }
   .who { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .who__text .who__lead { font-size: 18px; }
@@ -625,7 +642,7 @@ html:not(.js) :is(.console, .nav__tools, .themes, .themes__note, #crash, .flow__
   .fader__scale b { display: none; }
   .fader__scale i::before { left: 0; }
   .vu { width: 9px; }
-  .strip__name { margin-inline: -4px; font-size: clamp(14px, 4.2vw, 24px); letter-spacing: -.02em; }
+  .strip__name { margin-inline: -4px; font-size: clamp(13px, 3.95vw, 24px); letter-spacing: -.02em; }
   .mixer__tape { left: -2px; right: -2px; }
 
   .links .btn { flex: 1 1 auto; }
@@ -676,12 +693,11 @@ html:not(.js) :is(.console, .nav__tools, .themes, .themes__note, #crash, .flow__
   .lane--ruler > span { display: none; }
   .lane__notes { height: 120px; }
   .lanes__tip { margin-left: 0; }
-  .patch { padding-bottom: 300px; }
-  .patch__jacks { justify-content: center; gap: 28px 8px; padding: 48px 0 0; }
+  .patch__jacks { gap: 28px 8px; }
   .jack { width: 108px; font-size: 15px; }
   .jack__hole { zoom: .84; }
-  .patch__you { left: -10px; top: auto; bottom: 110px; }
-  .patch__tape { left: auto; right: 96px; top: auto; bottom: 166px; font-size: 25px; padding-inline: 14px; }
+  .patch__you { left: -10px; }
+  .patch__tape { left: auto; right: 96px; font-size: 25px; padding-inline: 14px; }
   .term { height: min(480px, 80vh); }
 }
 

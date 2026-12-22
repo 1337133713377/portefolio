@@ -3,7 +3,7 @@
 (() => {
   const root = document.getElementById('patch'), canvas = document.getElementById('cable'), list = document.getElementById('jacks');
   if (!root || !canvas) return;
-  const g = canvas.getContext('2d'), tape = root.querySelector('.patch__tape'), you = root.querySelector('.patch__you .jack__hole');
+  const g = canvas.getContext('2d'), box = (x, y, bw, bh, r) => (g.roundRect ? g.roundRect(x, y, bw, bh, r) : g.rect(x, y, bw, bh)), tape = root.querySelector('.patch__tape'), you = root.querySelector('.patch__you .jack__hole');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 34, GRAVITY = 2600, DAMP = 0.985, LOOPS = 22, STUCK = 4;      // STUCK : segments pris sous le ruban
   let w = 0, h = 0, dpr = 1, base = 0, rest = 0, out = { x: 0, y: 0 }, stuck = { x: 0, y: 0, a: 0 };
@@ -107,9 +107,9 @@
     const e = points[N - 1], b = points[N - 3];
     g.save(); g.translate(e.x, e.y); g.rotate(Math.atan2(e.y - b.y, e.x - b.x));
     g.fillStyle = 'rgb(0 0 0 / .28)'; g.fillRect(2, 6, 96, 16);
-    g.fillStyle = '#1c2023'; g.beginPath(); g.roundRect(-6, -13, 58, 26, 4); g.fill();
+    g.fillStyle = '#1c2023'; g.beginPath(); box(-6, -13, 58, 26, 4); g.fill();
     g.fillStyle = 'rgb(255 255 255 / .16)'; g.fillRect(-3, -10, 52, 4);
-    g.fillStyle = '#b9bfc2'; g.beginPath(); g.roundRect(52, -8, 46, 16, [0, 7, 7, 0]); g.fill();
+    g.fillStyle = '#b9bfc2'; g.beginPath(); box(52, -8, 46, 16, [0, 7, 7, 0]); g.fill();
     g.fillStyle = 'rgb(255 255 255 / .75)'; g.fillRect(53, -5.5, 40, 3);
     g.fillStyle = '#111416'; g.fillRect(70, -8, 3, 16); g.fillRect(82, -8, 3, 16);
     g.restore();

@@ -361,6 +361,7 @@
   function boot() {
     if (desk) return;
     const Ctx = window.AudioContext || window.webkitAudioContext;
+    try { navigator.audioSession.type = 'playback'; } catch (e) {}           // iPhone en mode silencieux : le morceau s'entend quand même
     desk = createDesk(new Ctx({ latencyHint: 'interactive' }));
     song = createSong(desk);
     clip = desk.gain(1);
@@ -369,6 +370,8 @@
     desk.master.gain.value = 0;
   }
   const tick = () => {
+    const late = Math.ceil((desk.ctx.currentTime - next) / STEP);
+    if (late > 0) { step = (step + late) % LOOP; next += late * STEP; }      // page figée un instant : on saute les notes manquées
     while (next < desk.ctx.currentTime + 0.2) { song.schedule(step, next); step = (step + 1) % LOOP; next += STEP; }
   };
   async function play() {

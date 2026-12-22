@@ -7,7 +7,10 @@
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     let alive = false;
-    jobs.forEach((job) => { if (job(dt, now)) alive = true; });
+    jobs.forEach((job) => {
+      try { if (job(dt, now)) alive = true; }
+      catch (e) { jobs.delete(job); console.error(e); }       // une animation en panne n'arrête pas les autres
+    });
     frameId = alive ? requestAnimationFrame(frame) : 0;
   };
   const wake = () => { if (!frameId) { last = performance.now(); frameId = requestAnimationFrame(frame); } };
@@ -38,24 +41,45 @@
   /* ---------- VU-mètre : mêmes segments, mêmes couleurs et même balistique que dans REKA ---------- */
   const RELEASE = 26, HOLD = 1.2, FALL = 20, CLIP = -0.1, CLIP_HOLD = 1.5;
   const meters = new Set();
+  // Un VU-mètre hors de l'écran continue de vivre, mais ne se dessine plus.
+  const visible = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    const m = target.meter;
+    m.seen = isIntersecting;
+    if (m.seen) m.draw();
+  }), { rootMargin: '60px' });
   class Meter {
     // channels : nombre de barres ; horizontal : couché (barre des tâches, navigation) ; seg : pas d'un segment, en px
     constructor(canvas, { channels = 1, horizontal = false, seg = 3, gap = 2 } = {}) {
-      Object.assign(this, { canvas, channels, horizontal, seg, gap });
+      Object.assign(this, { canvas, channels, horizontal, seg, gap, seen: true });
       this.g = canvas.getContext('2d');
       this.ch = Array.from({ length: channels }, () => ({ level: -60, peak: -60, hold: 0, clip: 0 }));
+      canvas.meter = this;
       new ResizeObserver(() => { this.size(); this.draw(); }).observe(canvas);
+      visible.observe(canvas);
       this.size();
       meters.add(this);
     }
+    // Les segments sont peints une fois pour toutes (éteints, allumés) ; l'animation ne fait que découper ces deux calques.
     size() {
-      const r = this.canvas.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1);
-      this.dpr = dpr;
-      this.w = this.canvas.width = Math.max(1, Math.round(r.width * dpr));
-      this.h = this.canvas.height = Math.max(1, Math.round(r.height * dpr));
-      const grad = this.horizontal ? this.g.createLinearGradient(0, 0, this.w, 0) : this.g.createLinearGradient(0, this.h, 0, 0);
-      window.VU_STOPS.forEach(([p, c]) => grad.addColorStop(p, c));
-      this.grad = grad;
+      const r = this.canvas.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1), { channels, horizontal } = this;
+      const w = this.w = this.canvas.width = Math.max(1, Math.round(r.width * dpr));
+      const h = this.h = this.canvas.height = Math.max(1, Math.round(r.height * dpr));
+      this.px = Math.round(dpr);
+      this.step = Math.max(2, Math.round(this.seg * dpr));
+      const lit = Math.max(1, this.step - this.px), gap = Math.round(this.gap * dpr);
+      const length = horizontal ? w : h, thick = ((horizontal ? h : w) - gap * (channels - 1)) / channels;
+      this.count = Math.floor(length / this.step);
+      this.rows = Array.from({ length: channels }, (_, i) => [Math.round(i * (thick + gap)), Math.max(1, Math.round(thick))]);
+      const layer = (alpha) => {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d'), grad = horizontal ? g.createLinearGradient(0, 0, w, 0) : g.createLinearGradient(0, h, 0, 0);
+        window.VU_STOPS.forEach(([p, color]) => grad.addColorStop(p, color));
+        g.fillStyle = grad; g.globalAlpha = alpha;
+        this.rows.forEach(([off, t]) => { for (let s = 0; s < this.count; s++) { if (horizontal) g.fillRect(s * this.step, off, lit, t); else g.fillRect(off, h - (s + 1) * this.step + (this.step - lit), t, lit); } });
+        return c;
+      };
+      this.off = layer(0.17); this.on = layer(1);
     }
     // renvoie true tant que l'aiguille n'est pas revenue au repos
     update(levels, dt) {
@@ -67,25 +91,28 @@
         if (v >= CLIP) c.clip = CLIP_HOLD; else c.clip = Math.max(0, c.clip - dt);
         if (c.level > -59.5 || c.peak > -59.5) moving = true;
       });
-      this.draw();
+      if (this.seen) this.draw();
       return moving;
     }
     draw() {
-      const { g, w, h, dpr, channels, horizontal } = this;
-      const step = Math.round(this.seg * dpr), lit = Math.max(1, step - Math.round(dpr)), gap = Math.round(this.gap * dpr);
-      const length = horizontal ? w : h, thick = ((horizontal ? h : w) - gap * (channels - 1)) / channels;
-      const count = Math.floor(length / step);
+      const { g, w, h, step, count, px, horizontal } = this;
+      // rien n'a bougé d'un segment : inutile de redessiner
+      const now = this.ch.map((c) => [Math.round((1 - posOf(c.level)) * count), c.peak > -58 ? Math.round((1 - posOf(c.peak)) * count) : 0, c.clip > 0 ? 1 : 0]);
+      const key = now.join(';');
+      if (key === this.key && this.layer === this.on) return;
+      this.key = key; this.layer = this.on;
       g.clearRect(0, 0, w, h);
-      this.ch.forEach((c, i) => {
-        const off = Math.round(i * (thick + gap)), t = Math.round(thick);
-        const on = Math.round((1 - posOf(c.level)) * count), peak = c.peak > -58 ? Math.round((1 - posOf(c.peak)) * count) : 0;
-        g.fillStyle = this.grad;
-        for (let s = 0; s < count; s++) {
-          g.globalAlpha = s < on || s === peak - 1 ? 1 : 0.17;
-          if (horizontal) g.fillRect(s * step, off, lit, t); else g.fillRect(off, h - (s + 1) * step + (step - lit), t, lit);
-        }
-        g.globalAlpha = 1;
-        if (c.clip > 0) { g.fillStyle = '#ff5a5a'; if (horizontal) g.fillRect(w - 2 * dpr, off, 2 * dpr, t); else g.fillRect(off, 0, t, 2 * dpr); }
+      g.drawImage(this.off, 0, 0);
+      const cut = (from, n, off, t) => {
+        if (n <= 0) return;
+        const x = horizontal ? from * step : off, y = horizontal ? off : h - (from + n) * step, cw = horizontal ? n * step : t, ch = horizontal ? t : n * step;
+        g.drawImage(this.on, x, y, cw, ch, x, y, cw, ch);
+      };
+      now.forEach(([on, peak, clip], i) => {
+        const [off, t] = this.rows[i];
+        cut(0, on, off, t);
+        if (peak > on) cut(peak - 1, 1, off, t);
+        if (clip) { g.fillStyle = '#ff5a5a'; if (horizontal) g.fillRect(w - 2 * px, off, 2 * px, t); else g.fillRect(off, 0, t, 2 * px); }
       });
     }
   }

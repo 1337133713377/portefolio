@@ -118,7 +118,7 @@
   function draw(lanes, days) {
     const root = $('#network');
     const months = [];
-    lanes[0].days.forEach((d, i) => { if (d.date.endsWith('-01') || (i === 0 && +d.date.slice(8) < 20)) months.push([i, day(d.date).toLocaleDateString('fr-FR', { month: innerWidth < 720 ? 'short' : 'long' })]); });
+    lanes[0].days.forEach((d, i) => { if (d.date.endsWith('-01') || (i === 0 && +d.date.slice(8) < 20)) months.push([i, day(d.date).toLocaleDateString('fr-FR', { month: innerWidth < 1024 ? 'short' : 'long' })]); });
     const ruler = el('div', 'lane lane--ruler', el('span', ''), el('div', 'lane__roll', ...months.map(([i, m]) => { const s = el('span', '', m); s.style.left = (100 * i) / days + '%'; return s; })));
     ruler.setAttribute('aria-hidden', 'true');
     const tip = el('p', 'lanes__tip');

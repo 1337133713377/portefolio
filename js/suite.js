@@ -219,6 +219,17 @@
       });
       return el('div', 'vmwin__strip', el('span', 'vmwin__name', t.instrument), el('div', 'vmwin__mid', range, el('div', 'vmwin__routes', ...routes)));
     });
+    // Les 24 envois ne comptent que pour un arrêt au clavier ; les flèches passent de l'un à l'autre.
+    const routeKeys = strips.flatMap((s) => [...s.querySelectorAll('.vmwin__route')]);
+    routeKeys.forEach((b, i) => {
+      b.tabIndex = i ? -1 : 0;
+      b.addEventListener('keydown', (e) => {
+        const d = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -ROUTES.length, ArrowRight: ROUTES.length }[e.key], next = routeKeys[i + d];
+        if (!d) return;
+        e.preventDefault();
+        if (next) { routeKeys.forEach((x) => { x.tabIndex = -1; }); next.tabIndex = 0; next.focus(); }
+      });
+    });
     Player.on(() => faders.forEach(([id, r]) => { if (+r.value !== Player.state.gain[id]) r.value = Player.state.gain[id]; }));
 
     const picture = Object.assign(new Image(), { src: 'assets/reka-banner.webp', alt: '', loading: 'lazy', className: 'vmwin__bg' });

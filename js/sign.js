@@ -90,8 +90,10 @@
       this.base = 0;           // 0 = repos (blanc), 1 = niveaux en couleur
       this.pointer = null;     // position du pointeur sur l'enseigne
       this.text = null;        // texte provisoire (projet en solo)
+      this.seen = true;        // hors de l'écran, l'enseigne ne se dessine plus
       this.resize();
       new ResizeObserver(() => this.resize()).observe(host);
+      new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) this.draw(); }).observe(host);
     }
 
     show(text) {               // affiche un autre texte, ou revient au nom si null
@@ -103,9 +105,9 @@
 
     resize() {
       const w = this.host.clientWidth;
-      if (!w || (w === this.w && devicePixelRatio === this.dpr)) return;
+      if (!w || (w === this.w && Math.min(2, devicePixelRatio || 1) === this.dpr)) return;
       this.w = w;
-      this.dpr = Math.min(3, devicePixelRatio || 1);
+      this.dpr = Math.min(2, devicePixelRatio || 1);
       this.build();
       this.draw();
     }
@@ -235,15 +237,16 @@
           i++;
         });
       });
-      this.draw();
+      if (this.seen) this.draw();
       return moving;
     }
 
     draw() {
       const { g, canvas, bar, segPitch, seg, lineH, lineGap, count } = this;
+      const playing = this.mix.every((m) => m >= 1);       // plus une seule lettre blanche : on saute ce calque
       g.clearRect(0, 0, canvas.width, canvas.height);
       g.drawImage(this.off, 0, 0);
-      g.drawImage(this.white, 0, 0);
+      if (!playing) g.drawImage(this.white, 0, 0);
       let i = 0;
       this.rows.forEach((row, r) => {
         const y0 = r * (lineH + lineGap);
@@ -252,7 +255,7 @@
           if (mix > 0) {
             const x = this.X[c], lit = Math.round(this.level[i] * count);
             g.globalAlpha = mix;
-            g.drawImage(this.off, x, y0, bar, lineH, x, y0, bar, lineH);
+            if (!playing) g.drawImage(this.off, x, y0, bar, lineH, x, y0, bar, lineH);
             if (lit > 0) {
               const y = y0 + (count - lit) * segPitch, h = lit * segPitch;
               g.drawImage(this.ghost, x, y, bar, h, x, y, bar, h);

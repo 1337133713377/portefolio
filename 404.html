@@ -8,7 +8,10 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=20261222">
-  <script>try { const f = localStorage.getItem('finition'); if (f) document.documentElement.dataset.finish = f; } catch (e) {}</script>
+  <script>
+    try { const f = localStorage.getItem('finition'); if (f) document.documentElement.dataset.finish = f; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
 </head>
 <body class="lost">
   <div class="marquee"><div class="sign" id="sign" aria-hidden="true"><span class="sign__text">404</span></div></div>
